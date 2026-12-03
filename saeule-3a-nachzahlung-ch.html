@@ -623,6 +623,7 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
     var paid25=Math.min(num("#paid2025"), m25), paid26=Math.min(num("#paid2026"), mo);
     var gap=Math.max(0, m25-paid25), retroCap=Math.min(gap, 7258);
     var retroInput=num("#retro");
+    if(document.activeElement!==$("#retro") && retroInput>retroCap){ $("#retro").value=retroCap; retroInput=retroCap; }
     var full=m26Check(paid26, mo);
     var retro = full ? Math.min(retroInput||retroCap, retroCap) : 0;
     var total = paid26 + retro;
