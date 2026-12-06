@@ -633,8 +633,9 @@ ul.plain li{margin:6px 0}
 
     if (r.eligible) {
       if (r.rate >= 1000) add('info', 'Ersatzrate 100 %: Bei einem Elterngeld-Netto bis 340 € wird der Verdienst vollständig ersetzt.');
-      else if (r.rate > 650) add('info', 'Ersatzrate ' + nfRate.format(r.rate / 10) + ' % – sie liegt zwischen 65 und 100 %, weil das Elterngeld-Netto unter 1.200 € liegt.');
-      else add('info', 'Ersatzrate 65 % – ab 1.240 € Elterngeld-Netto sinkt sie nicht weiter.');
+      else if (r.rate > 670) add('info', 'Ersatzrate ' + nfRate.format(r.rate / 10) + ' % – unter 1.000 € steigt sie um 0,1 Punkte je volle 2 € Elterngeld-Netto.');
+      else if (r.rate === 670) add('info', 'Ersatzrate 67 % – zwischen 1.000 und 1.200 € bleibt sie unverändert.');
+      else add('info', 'Ersatzrate ' + nfRate.format(r.rate / 10) + ' % – ab 1.240 € Elterngeld-Netto sinkt sie nicht weiter als 65 %.');
 
       if (r.basis >= 180000) add('warn', 'Höchstbetrag erreicht: Mehr als rund 2.770 € Elterngeld-Netto erhöhen den Monatsbetrag nicht.');
       if (r.rate * cents(r.net) / 1000 < 30000 && r.rate > 0) add('info', 'Mindestbetrag 300 € greift, weil der errechnete Betrag darunter liegt.');
