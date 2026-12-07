@@ -116,6 +116,11 @@ jobs:
                           continue
                       if fn.lower() == "404.html":
                           continue
+                      LEGAL = {"about.html", "terms.html", "contact.html",
+                               "en/about.html", "en/terms.html", "en/contact.html",
+                               "impressum.html", "nutzungsbedingungen.html", "kontakt.html"}
+                      if rel.replace(os.sep, "/") in LEGAL:
+                          continue
                       text, ch = insert(raw)
                       if ch and text != raw:
                           if not DRY:
