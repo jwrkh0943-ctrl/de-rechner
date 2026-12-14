@@ -47,7 +47,9 @@
 .pp-head .pp-back{font-size:14px}
 .pp-box{background:#fff;border:1px solid var(--line,#e4e7ec);border-radius:12px;padding:16px 18px;margin:16px 0}
 .pp-box p{margin:4px 0}
-.pp-box dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}
+.pp-box dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0}
+.pp-box dd{overflow-wrap:anywhere}
+@media (max-width:430px){.pp-box dl{grid-template-columns:1fr;gap:2px}.pp-box dt{margin-top:8px}}
 .pp-box dt{font-size:14px;opacity:.75}
 .pp-box dd{margin:0;font-size:15px}
 </style>
