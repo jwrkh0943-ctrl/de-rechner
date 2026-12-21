@@ -97,7 +97,6 @@ a{color:var(--brand);text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:960px;margin:0 auto;padding:0 20px}
 header.site{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-@media(max-width:860px){header.site{position:static}}
 .site-inner{max-width:960px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:15px}
 .brand:hover{text-decoration:none}
@@ -231,9 +230,9 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
       <a href="elterngeld-175k-rechner.html" data-i18n="nav.eg">Elterngeld</a>
     </nav>
     <div class="lang" id="lang" aria-label="Sprache" data-i18n-aria="a11y.lang">
-      <a href="?lang=de" data-lang="de">DE</a>
-      <a href="?lang=fr" data-lang="fr">FR</a>
-      <a href="?lang=it" data-lang="it">IT</a>
+      <a href="#lang=de" data-lang="de">DE</a>
+      <a href="#lang=fr" data-lang="fr">FR</a>
+      <a href="#lang=it" data-lang="it">IT</a>
     </div>
   </div>
 </header>
@@ -757,6 +756,8 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
   function pickLang(){
     var p=new URLSearchParams(location.search).get("lang");
     if(p&&/^(de|fr|it)$/.test(p)) return p;
+    var hm=/[#&]lang=(de|fr|it)/.exec(location.hash||"");
+    if(hm) return hm[1];
     var h=(document.documentElement.lang||"").slice(0,2);
     return /^(de|fr|it)$/.test(h)?h:"de";
   }
@@ -780,7 +781,7 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
     var ogd=document.querySelector('meta[property="og:description"]'); if(ogd) ogd.setAttribute("content",META[l].desc);
     var can=document.querySelector('link[rel=canonical]');
     var base="https://rulecalc.io/de-rechner/saeule-3a-nachzahlung-ch.html";
-    if(can) can.setAttribute("href", l==="de"?base:base+"?lang="+l);
+    if(can) can.setAttribute("href", base);
     fillCantons(); compute(); updateCountdown();
   }
   applyLang("de"); /* defaults snapshot happens before language applied */
@@ -920,7 +921,8 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
     a.addEventListener("click",function(ev){
       ev.preventDefault();
       var l=a.getAttribute("data-lang");
-      history.replaceState(null,"",l==="de"?location.pathname:(location.pathname+"?lang="+l));
+      var u=new URL(location.href); u.searchParams.delete("lang"); u.hash=l==="de"?"":("lang="+l);
+      history.replaceState(null,"",u.pathname+u.search+u.hash);
       applyLang(l);
       loadShare();
     });
